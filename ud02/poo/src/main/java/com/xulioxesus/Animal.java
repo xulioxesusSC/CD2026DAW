@@ -3,16 +3,31 @@ package com.xulioxesus;
 public class Animal {
     
     private String especie;
+    public static int contador = 0;
 
-    public void definirEspecie(String especie){
-        especie = this.especie;
+    public Animal(String esp){
+        this.especie = esp;
+        this.contador++;
     }
 
-    void comer() {
+    public void setEspecie(String especie){
+        this.especie = especie;
+    }
+
+    public String getEspecie(){
+        return this.especie;
+    }
+
+    public void comer() {
         System.out.println("Este animal come.");
     }
 
-    void morrer() {
+    public void morrer() {
         System.out.println("morro...");
+    }
+
+    public static void imprimirCatalogo(){
+        System.out.println("Mamíferos");
+        System.out.println("Reptiles");
     }
 }
