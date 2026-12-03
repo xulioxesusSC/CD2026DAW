@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="gl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}Xestor de tarefas{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+<body>
+    <header>
+        <h1><a href="{{ url_for('index') }}">📋 Xestor de tarefas</a></h1>
+    </header>
+    <main>
+        {% with mensaxes = get_flashed_messages(with_categories=true) %}
+            {% for categoria, mensaxe in mensaxes %}
+                <p class="mensaxe {{ categoria }}">{{ mensaxe }}</p>
+            {% endfor %}
+        {% endwith %}
+        {% block contido %}{% endblock %}
+    </main>
+</body>
+</html>

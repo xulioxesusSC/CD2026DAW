@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block contido %}
+<div class="barra">
+    <nav class="filtros">
+        {% for f in ["todas", "pendentes", "feitas"] %}
+            <a href="{{ url_for('index', filtro=f) }}" class="{{ 'activo' if filtro == f }}">{{ f|capitalize }}</a>
+        {% endfor %}
+    </nav>
+    <a class="boton" href="{{ url_for('nova') }}">+ Nova tarefa</a>
+</div>
+
+{% if tarefas %}
+<ul class="tarefas">
+    {% for t in tarefas %}
+    <li class="{{ 'feita' if t.feita }}">
+        <form action="{{ url_for('cambiar_estado', id=t.id) }}" method="post">
+            <button class="check" title="Cambiar estado">{{ '✔' if t.feita else '' }}</button>
+        </form>
+        <div class="texto">
+            <strong>{{ t.titulo }}</strong>
+            {% if t.descricion %}<p>{{ t.descricion }}</p>{% endif %}
+            <small>{{ t.creada }}</small>
+        </div>
+        <a href="{{ url_for('editar', id=t.id) }}">Editar</a>
+        <form action="{{ url_for('borrar', id=t.id) }}" method="post"
+              onsubmit="return confirm('Borrar esta tarefa?');">
+            <button class="borrar">Borrar</button>
+        </form>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p class="baleiro">Non hai tarefas.</p>
+{% endif %}
+{% endblock %}

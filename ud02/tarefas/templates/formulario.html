@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block contido %}
+<h2>{{ 'Editar tarefa' if tarefa and tarefa.id else 'Nova tarefa' }}</h2>
+<form method="post" class="formulario">
+    <label for="titulo">Título *</label>
+    <input type="text" id="titulo" name="titulo" required maxlength="100"
+           value="{{ tarefa.titulo if tarefa else '' }}">
+
+    <label for="descricion">Descrición</label>
+    <textarea id="descricion" name="descricion" rows="4">{{ tarefa.descricion if tarefa and tarefa.descricion else '' }}</textarea>
+
+    <div class="accions">
+        <button class="boton" type="submit">Gardar</button>
+        <a href="{{ url_for('index') }}">Cancelar</a>
+    </div>
+</form>
+{% endblock %}
